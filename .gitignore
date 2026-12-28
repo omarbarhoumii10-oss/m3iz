@@ -1,0 +1,53 @@
+# Dépendances
+node_modules/
+
+# Builds et caches frontend/backend
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Logs
+logs/
+*.log
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datasets (téléchargés depuis Kaggle, jamais versionnés)
+ml/data/
+ml/dataset/
+ml/datasets/
+
+# Modèles entraînés et checkpoints
+ml/models/
+ml/checkpoints/
+ml/runs/
+*.h5
+*.hdf5
+*.keras
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.pb
+*.safetensors
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
