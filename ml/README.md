@@ -47,23 +47,34 @@ Le modèle Keras (`.keras`), le dataset et `kaggle.json` ne sont pas versionnés
 
 ## Résultats
 
-Précision sur la validation : **environ 91 %** après fine-tuning (0,9105 à la dernière époque).
+Précision sur la validation : **environ 91 %** (590 images correctes sur 648).
 
-Métriques par classe, sur les 648 images de validation :
+Métriques par classe du modèle final, après fine-tuning :
 
 | Classe | Précision | Rappel | F1 |
 | --- | --- | --- | --- |
-| `foot-and-mouth` | 0,88 | 0,94 | **0,91** |
-| `healthy` | 0,92 | 0,87 | **0,89** |
-| `lumpy` | 0,90 | 0,92 | **0,91** |
+| `foot-and-mouth` | 0,81 | 0,96 | **0,88** |
+| `healthy` | 0,94 | 0,89 | **0,91** |
+| `lumpy` | 0,95 | 0,91 | **0,93** |
 
-Ce rapport par classe a été calculé **à la fin de la phase 1, avant le fine-tuning** (précision globale de 0,90 à ce stade). Il reste à le recalculer sur le modèle final.
+Matrice de confusion :
+
+| Réel ↓ / Prédit → | `foot-and-mouth` | `healthy` | `lumpy` |
+| --- | --- | --- | --- |
+| `foot-and-mouth` | **129** | 4 | 1 |
+| `healthy` | 18 | **237** | 12 |
+| `lumpy` | 12 | 11 | **224** |
+
+**Effet du fine-tuning :** moins d'animaux malades sont classés `healthy` (15 au lieu de 21) et le rappel de `foot-and-mouth` passe de 0,94 à 0,96. En contrepartie, la précision de `foot-and-mouth` baisse de 0,88 à 0,81, donc plus de fausses alertes. Le rappel de `lumpy` reste presque stable (0,92 puis 0,91).
+
+Le rapport visible dans le notebook est celui d'avant le fine-tuning. Pour retrouver les chiffres ci-dessus, relancer la cellule d'évaluation après celle du fine-tuning.
 
 ## Limites
 
-- **Des cas sont ratés.** Dans ce même rapport, 21 des 381 animaux malades (5,5 %) ont été classés `healthy` : 14 `lumpy` et 7 `foot-and-mouth`.
-- **Confusion entre sain et lumpy**, l'erreur la plus fréquente : 23 animaux sains classés `lumpy`, et 14 `lumpy` classés sains.
-- **Pas de jeu de test indépendant.** La précision est mesurée sur les images de validation suivies pendant l'entraînement. Elle pourrait être plus basse sur des photos prises en élevage.
+- **Pas de jeu de test séparé.** Les scores sont mesurés sur les images de validation suivies pendant l'entraînement. Il faut s'attendre à un score plus bas sur de vraies photos d'élevage.
+- **Des cas sont ratés.** 15 des 381 animaux malades (3,9 %) sont classés `healthy` : 11 `lumpy` et 4 `foot-and-mouth`.
+- **Fausses alertes de fièvre aphteuse.** Sur 159 images classées `foot-and-mouth`, 30 sont fausses : 18 animaux sains et 12 `lumpy`.
+- **Confusion entre sain et lumpy.** 12 animaux sains sont classés `lumpy`, et 11 `lumpy` sont classés sains.
 - **Fichier TFLite non évalué séparément.** Les chiffres viennent du modèle Keras, avant conversion.
 - **Bovins uniquement.** Le modèle n'a pas été entraîné sur des ovins ou des caprins.
 - **Trois réponses possibles seulement.** Une autre maladie, ou une photo sans bovin, sera quand même rangée dans l'une des trois classes.
