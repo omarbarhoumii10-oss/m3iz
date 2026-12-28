@@ -4,7 +4,7 @@ Assistant IA B2B pour les éleveurs d'ovins, de caprins et de bovins, en Tunisie
 
 M3IZ aide l'éleveur à repérer tôt un problème de santé, à suivre son troupeau et à garder un œil sur sa rentabilité, depuis son téléphone, en français ou en arabe.
 
-> **État du projet :** mise en place. Aucune fonctionnalité n'est encore développée ; ce README décrit ce qui est prévu.
+> **État du projet :** un premier modèle vision pour bovins est entraîné (voir [`ml/README.md`](ml/README.md)). Aucune fonctionnalité n'est encore disponible dans l'application ; ce README décrit ce qui est prévu.
 
 ## ⚠️ Sécurité : M3IZ ne remplace jamais un vétérinaire
 
@@ -43,8 +43,9 @@ Interface simple, pensée d'abord pour le téléphone, en français et en arabe 
 ## Roadmap
 
 - [ ] **1. Scan maladie par photo**
-  - [ ] Choix et préparation du dataset Kaggle
-  - [ ] Entraînement et évaluation du modèle sur Google Colab
+  - [x] Choix et préparation du dataset Kaggle
+  - [x] Modèle ML vision entraîné sur Google Colab : 91% sur 3 classes bovines (fièvre aphteuse, lumpy skin disease, sain), voir [`ml/README.md`](ml/README.md)
+  - [ ] Extension aux classes pox et dermatite, puis aux ovins et caprins
   - [ ] Résultat avec classe, % de confiance et niveau d'urgence
 - [ ] **2. Pré-diagnostic par symptômes (Gemini)**
   - [ ] Causes probables, urgence et premiers gestes

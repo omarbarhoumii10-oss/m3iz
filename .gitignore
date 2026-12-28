@@ -45,6 +45,10 @@ ml/runs/
 *.pb
 *.safetensors
 
+# Exceptions : fichiers du modèle vision versionnés
+!ml/m3iz_cattle_model.tflite
+!ml/m3iz_train_model.ipynb
+
 # OS / éditeurs
 .DS_Store
 Thumbs.db
